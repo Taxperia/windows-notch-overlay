@@ -36,7 +36,7 @@
   },
   "homepage": "https://github.com/Taxperia/windows-notch-overlay#readme",
   "dependencies": {
-    "koffi": "^3.3.8"
+    "koffi": "^3.4.0"
   },
   "devDependencies": {
     "electron": "^45.5.0",
