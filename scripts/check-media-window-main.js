@@ -81,11 +81,14 @@ app.whenReady().then(async () => {
     // Resize handle protocol: without a held mouse button the main process must stop on its own.
     await exec(`window.mediaWindow.resizeStart('se')`);
     await wait(300);
-    assert.deepEqual(mediaWindow.getBounds(), bounds, 'resize must stop when the mouse button is not held');
+    // The pointer may move during the short grace period, so check that the size no longer follows it.
+    const stoppedBounds = mediaWindow.getBounds();
+    await wait(300);
+    assert.deepEqual(mediaWindow.getBounds(), stoppedBounds, 'resize must stop when the mouse button is not held');
 
     mediaWindow.setBounds({ x: area.x + 40, y: area.y + 60, width: 520, height: 280 });
     mediaWindow.emit('moved');
-    await waitFor(() => readSettings().system.mediaWindow.positioned === true, 'bounds saved', 3000);
+    await waitFor(() => readSettings().system.mediaWindow.positioned === true && readSettings().system.mediaWindow.width === 520, 'bounds saved', 3000);
     assert.deepEqual(
       (({ x, y, width, height }) => ({ x, y, width, height }))(readSettings().system.mediaWindow),
       { x: area.x + 40, y: area.y + 60, width: 520, height: 280 }
