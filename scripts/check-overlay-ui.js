@@ -89,6 +89,8 @@ app.whenReady().then(async () => {
       applySettings({...appSettings, gaming:{...appSettings.gaming,showGpuTemp:true,showRam:true}, appearance:{...appSettings.appearance,notchStyle:'compact'},content:{...appSettings.content,showPing:true}});
       renderPrivacyIndicator({camera:['Zoom'],microphone:['Discord']});`);
     await settle();
+    // The strip widens with a CSS transition; measure the layout only after it has finished.
+    await evaluate(`Promise.allSettled(document.getAnimations().filter((item) => item.transitionProperty === 'width').map((item) => item.finished)).then(() => true)`);
     const layout = await evaluate(`(() => {
       const metrics = elements.gameCompact.getBoundingClientRect();
       const icons = elements.privacyDots.getBoundingClientRect();

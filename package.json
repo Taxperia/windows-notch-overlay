@@ -36,16 +36,17 @@
   },
   "homepage": "https://github.com/Taxperia/windows-notch-overlay#readme",
   "dependencies": {
-    "koffi": "^3.5.0"
+    "koffi": "^3.5.1"
   },
   "devDependencies": {
-    "electron": "^45.6.0",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.1"
   },
   "overrides": {
     "global-agent": "4.1.8",
-    "minimatch": "11.0.9",
-    "tar": "8.1.2"
+    "minimatch": "11.0.22",
+    "tar": "8.2.0",
+    "semver@^7.0.0": "7.8.6"
   },
   "build": {
     "appId": "com.local.windowsnotchoverlay",
